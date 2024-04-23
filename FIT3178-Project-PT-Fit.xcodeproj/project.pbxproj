@@ -9,21 +9,29 @@
 /* Begin PBXBuildFile section */
 		F5784D372BD66B300035A33C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5784D362BD66B300035A33C /* AppDelegate.swift */; };
 		F5784D392BD66B300035A33C /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5784D382BD66B300035A33C /* SceneDelegate.swift */; };
-		F5784D3B2BD66B300035A33C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5784D3A2BD66B300035A33C /* ViewController.swift */; };
 		F5784D3E2BD66B300035A33C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F5784D3C2BD66B300035A33C /* Main.storyboard */; };
 		F5784D402BD66B390035A33C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F5784D3F2BD66B390035A33C /* Assets.xcassets */; };
 		F5784D432BD66B3A0035A33C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F5784D412BD66B3A0035A33C /* LaunchScreen.storyboard */; };
+		F5784D4B2BD816E60035A33C /* LoginOrSignupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5784D4A2BD816E60035A33C /* LoginOrSignupViewController.swift */; };
+		F5784D4F2BD817150035A33C /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5784D4E2BD817150035A33C /* LoginViewController.swift */; };
+		F5784D512BD817410035A33C /* SignupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5784D502BD817410035A33C /* SignupViewController.swift */; };
+		F5784D532BD820C00035A33C /* clientHomePageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5784D522BD820C00035A33C /* clientHomePageViewController.swift */; };
+		F5784D562BD820E50035A33C /* trainerHomePageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5784D552BD820E50035A33C /* trainerHomePageViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		F5784D332BD66B300035A33C /* FIT3178-Project-PT-Fit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "FIT3178-Project-PT-Fit.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F5784D362BD66B300035A33C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		F5784D382BD66B300035A33C /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		F5784D3A2BD66B300035A33C /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		F5784D3D2BD66B300035A33C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		F5784D3F2BD66B390035A33C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F5784D422BD66B3A0035A33C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		F5784D442BD66B3A0035A33C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F5784D4A2BD816E60035A33C /* LoginOrSignupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginOrSignupViewController.swift; sourceTree = "<group>"; };
+		F5784D4E2BD817150035A33C /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
+		F5784D502BD817410035A33C /* SignupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupViewController.swift; sourceTree = "<group>"; };
+		F5784D522BD820C00035A33C /* clientHomePageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clientHomePageViewController.swift; sourceTree = "<group>"; };
+		F5784D552BD820E50035A33C /* trainerHomePageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = trainerHomePageViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,11 +66,15 @@
 			children = (
 				F5784D362BD66B300035A33C /* AppDelegate.swift */,
 				F5784D382BD66B300035A33C /* SceneDelegate.swift */,
-				F5784D3A2BD66B300035A33C /* ViewController.swift */,
 				F5784D3C2BD66B300035A33C /* Main.storyboard */,
 				F5784D3F2BD66B390035A33C /* Assets.xcassets */,
 				F5784D412BD66B3A0035A33C /* LaunchScreen.storyboard */,
 				F5784D442BD66B3A0035A33C /* Info.plist */,
+				F5784D4A2BD816E60035A33C /* LoginOrSignupViewController.swift */,
+				F5784D4E2BD817150035A33C /* LoginViewController.swift */,
+				F5784D502BD817410035A33C /* SignupViewController.swift */,
+				F5784D522BD820C00035A33C /* clientHomePageViewController.swift */,
+				F5784D552BD820E50035A33C /* trainerHomePageViewController.swift */,
 			);
 			path = "FIT3178-Project-PT-Fit";
 			sourceTree = "<group>";
@@ -138,9 +150,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F5784D3B2BD66B300035A33C /* ViewController.swift in Sources */,
+				F5784D512BD817410035A33C /* SignupViewController.swift in Sources */,
+				F5784D532BD820C00035A33C /* clientHomePageViewController.swift in Sources */,
 				F5784D372BD66B300035A33C /* AppDelegate.swift in Sources */,
 				F5784D392BD66B300035A33C /* SceneDelegate.swift in Sources */,
+				F5784D4F2BD817150035A33C /* LoginViewController.swift in Sources */,
+				F5784D4B2BD816E60035A33C /* LoginOrSignupViewController.swift in Sources */,
+				F5784D562BD820E50035A33C /* trainerHomePageViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
