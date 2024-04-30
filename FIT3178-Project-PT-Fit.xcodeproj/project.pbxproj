@@ -17,6 +17,16 @@
 		F5784D512BD817410035A33C /* SignupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5784D502BD817410035A33C /* SignupViewController.swift */; };
 		F5784D532BD820C00035A33C /* clientHomePageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5784D522BD820C00035A33C /* clientHomePageViewController.swift */; };
 		F5784D562BD820E50035A33C /* trainerHomePageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5784D552BD820E50035A33C /* trainerHomePageViewController.swift */; };
+		F57F05102BE1225C007CFE56 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = F57F050F2BE1225C007CFE56 /* FirebaseAuth */; };
+		F57F051C2BE1225C007CFE56 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = F57F051B2BE1225C007CFE56 /* FirebaseFirestore */; };
+		F57F05202BE1225C007CFE56 /* FirebaseFirestoreSwift in Frameworks */ = {isa = PBXBuildFile; productRef = F57F051F2BE1225C007CFE56 /* FirebaseFirestoreSwift */; };
+		F57F053A2BE12339007CFE56 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F57F05392BE12339007CFE56 /* GoogleService-Info.plist */; };
+		F57F053C2BE129C2007CFE56 /* FirebaseController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F053B2BE129C2007CFE56 /* FirebaseController.swift */; };
+		F57F053E2BE12CCD007CFE56 /* Trainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F053D2BE12CCC007CFE56 /* Trainer.swift */; };
+		F57F05402BE13763007CFE56 /* Client.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F053F2BE13763007CFE56 /* Client.swift */; };
+		F57F05462BE16B4B007CFE56 /* MulticastDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05452BE16B4B007CFE56 /* MulticastDelegate.swift */; };
+		F57F05482BE16B4D007CFE56 /* DatabaseProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05472BE16B4D007CFE56 /* DatabaseProtocol.swift */; };
+		F57F054A2BE16E52007CFE56 /* TrainerTeam.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05492BE16E51007CFE56 /* TrainerTeam.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +42,13 @@
 		F5784D502BD817410035A33C /* SignupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupViewController.swift; sourceTree = "<group>"; };
 		F5784D522BD820C00035A33C /* clientHomePageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clientHomePageViewController.swift; sourceTree = "<group>"; };
 		F5784D552BD820E50035A33C /* trainerHomePageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = trainerHomePageViewController.swift; sourceTree = "<group>"; };
+		F57F05392BE12339007CFE56 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		F57F053B2BE129C2007CFE56 /* FirebaseController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseController.swift; sourceTree = "<group>"; };
+		F57F053D2BE12CCC007CFE56 /* Trainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trainer.swift; sourceTree = "<group>"; };
+		F57F053F2BE13763007CFE56 /* Client.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Client.swift; sourceTree = "<group>"; };
+		F57F05452BE16B4B007CFE56 /* MulticastDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MulticastDelegate.swift; sourceTree = "<group>"; };
+		F57F05472BE16B4D007CFE56 /* DatabaseProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseProtocol.swift; sourceTree = "<group>"; };
+		F57F05492BE16E51007CFE56 /* TrainerTeam.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrainerTeam.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -39,6 +56,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F57F051C2BE1225C007CFE56 /* FirebaseFirestore in Frameworks */,
+				F57F05202BE1225C007CFE56 /* FirebaseFirestoreSwift in Frameworks */,
+				F57F05102BE1225C007CFE56 /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -64,19 +84,50 @@
 		F5784D352BD66B300035A33C /* FIT3178-Project-PT-Fit */ = {
 			isa = PBXGroup;
 			children = (
+				F57F05512BE17491007CFE56 /* Database */,
+				F57F05502BE173B4007CFE56 /* Classes */,
+				F57F054B2BE1733B007CFE56 /* View Controllers */,
 				F5784D362BD66B300035A33C /* AppDelegate.swift */,
 				F5784D382BD66B300035A33C /* SceneDelegate.swift */,
 				F5784D3C2BD66B300035A33C /* Main.storyboard */,
 				F5784D3F2BD66B390035A33C /* Assets.xcassets */,
 				F5784D412BD66B3A0035A33C /* LaunchScreen.storyboard */,
 				F5784D442BD66B3A0035A33C /* Info.plist */,
+				F57F053B2BE129C2007CFE56 /* FirebaseController.swift */,
+				F57F05392BE12339007CFE56 /* GoogleService-Info.plist */,
+			);
+			path = "FIT3178-Project-PT-Fit";
+			sourceTree = "<group>";
+		};
+		F57F054B2BE1733B007CFE56 /* View Controllers */ = {
+			isa = PBXGroup;
+			children = (
 				F5784D4A2BD816E60035A33C /* LoginOrSignupViewController.swift */,
 				F5784D4E2BD817150035A33C /* LoginViewController.swift */,
 				F5784D502BD817410035A33C /* SignupViewController.swift */,
 				F5784D522BD820C00035A33C /* clientHomePageViewController.swift */,
 				F5784D552BD820E50035A33C /* trainerHomePageViewController.swift */,
 			);
-			path = "FIT3178-Project-PT-Fit";
+			path = "View Controllers";
+			sourceTree = "<group>";
+		};
+		F57F05502BE173B4007CFE56 /* Classes */ = {
+			isa = PBXGroup;
+			children = (
+				F57F05492BE16E51007CFE56 /* TrainerTeam.swift */,
+				F57F053D2BE12CCC007CFE56 /* Trainer.swift */,
+				F57F053F2BE13763007CFE56 /* Client.swift */,
+			);
+			path = Classes;
+			sourceTree = "<group>";
+		};
+		F57F05512BE17491007CFE56 /* Database */ = {
+			isa = PBXGroup;
+			children = (
+				F57F05452BE16B4B007CFE56 /* MulticastDelegate.swift */,
+				F57F05472BE16B4D007CFE56 /* DatabaseProtocol.swift */,
+			);
+			path = Database;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -95,6 +146,11 @@
 			dependencies = (
 			);
 			name = "FIT3178-Project-PT-Fit";
+			packageProductDependencies = (
+				F57F050F2BE1225C007CFE56 /* FirebaseAuth */,
+				F57F051B2BE1225C007CFE56 /* FirebaseFirestore */,
+				F57F051F2BE1225C007CFE56 /* FirebaseFirestoreSwift */,
+			);
 			productName = "FIT3178-Project-PT-Fit";
 			productReference = F5784D332BD66B300035A33C /* FIT3178-Project-PT-Fit.app */;
 			productType = "com.apple.product-type.application";
@@ -123,6 +179,9 @@
 				Base,
 			);
 			mainGroup = F5784D2A2BD66B300035A33C;
+			packageReferences = (
+				F57F05022BE1225C007CFE56 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			productRefGroup = F5784D342BD66B300035A33C /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -138,6 +197,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F5784D432BD66B3A0035A33C /* LaunchScreen.storyboard in Resources */,
+				F57F053A2BE12339007CFE56 /* GoogleService-Info.plist in Resources */,
 				F5784D402BD66B390035A33C /* Assets.xcassets in Resources */,
 				F5784D3E2BD66B300035A33C /* Main.storyboard in Resources */,
 			);
@@ -150,12 +210,18 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F57F053E2BE12CCD007CFE56 /* Trainer.swift in Sources */,
+				F57F053C2BE129C2007CFE56 /* FirebaseController.swift in Sources */,
+				F57F054A2BE16E52007CFE56 /* TrainerTeam.swift in Sources */,
 				F5784D512BD817410035A33C /* SignupViewController.swift in Sources */,
 				F5784D532BD820C00035A33C /* clientHomePageViewController.swift in Sources */,
 				F5784D372BD66B300035A33C /* AppDelegate.swift in Sources */,
 				F5784D392BD66B300035A33C /* SceneDelegate.swift in Sources */,
 				F5784D4F2BD817150035A33C /* LoginViewController.swift in Sources */,
 				F5784D4B2BD816E60035A33C /* LoginOrSignupViewController.swift in Sources */,
+				F57F05482BE16B4D007CFE56 /* DatabaseProtocol.swift in Sources */,
+				F57F05462BE16B4B007CFE56 /* MulticastDelegate.swift in Sources */,
+				F57F05402BE13763007CFE56 /* Client.swift in Sources */,
 				F5784D562BD820E50035A33C /* trainerHomePageViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -377,6 +443,35 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F57F05022BE1225C007CFE56 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.24.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F57F050F2BE1225C007CFE56 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F57F05022BE1225C007CFE56 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		F57F051B2BE1225C007CFE56 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F57F05022BE1225C007CFE56 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		F57F051F2BE1225C007CFE56 /* FirebaseFirestoreSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F57F05022BE1225C007CFE56 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestoreSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F5784D2B2BD66B300035A33C /* Project object */;
 }

@@ -1,0 +1,176 @@
+//
+//  FirebaseController.swift
+//  FIT3178-Project-PT-Fit
+//
+//  Created by Leon Ma on 30/4/2024.
+//
+
+import Foundation
+import Firebase
+import FirebaseFirestoreSwift
+
+class FirebaseController: NSObject{
+    var DEFAULT_TEAM_NAME = "Default Team"
+    var listeners = MulticastDelegate<DatabaseListener>()
+    var trainerList: [Trainer]
+    var authController: Auth
+    var trainerTeam: TrainerTeam
+    var database: Firestore
+    var trainersRef: CollectionReference?
+    var trainerTeamRef: CollectionReference?
+    var clientsRef: CollectionReference?
+    var currentUser: FirebaseAuth.User?
+    
+    override init() {
+        FirebaseApp.configure()
+        authController = Auth.auth()
+        database = Firestore.firestore()
+        
+        super.init()
+        Task {
+            do {
+                let authDataResult = try await authController.signInAnonymously()
+                currentUser = authDataResult.user
+            } catch {
+                fatalError("Firebase Authentication Failed with Error \(error.localizedDescription)")
+            }
+            self.setuptrainerListener()
+        }
+        
+    }
+    
+    func cleanup() {
+        // Intentionally left empty as per instructions
+    }
+
+    func addListener(listener: DatabaseListener) {
+        // Add the listener to the MulticastDelegate listeners collection
+        listeners.addDelegate(listener)
+        
+        // If the listener is interested in team changes or all changes
+        if listener.listenerType == .trainerTeam || listener.listenerType == .all {
+            // Notify the listener about the current state of teams
+            listener.onTeamChange(change: .update, teamTrainers: trainerTeam.trainers)
+        }
+    }
+
+    func removeListener(listener: DatabaseListener) {
+        listeners.removeDelegate(listener)
+    }
+
+    func addTrainer(name: String, age: Int, cost: Int, information: String, preferredArrangement: Int) -> Trainer {
+        let trainer = Trainer()
+        trainer.name = name
+        trainer.age = age
+        trainer.cost = cost
+        trainer.information = information
+        trainer.preferredArrangement = preferredArrangement
+        
+        
+        do {
+            if let trainerRef = try trainersRef?.addDocument(from: trainer) {
+                trainer.id = trainerRef.documentID
+            }
+        } catch {
+            print("Failed to serialize trainer")
+        }
+        return trainer
+    }
+
+    func deleteTrainer(trainer: Trainer) {
+        if let trainerID = trainer.id {
+        trainersRef?.document(trainerID).delete()
+        }
+    }
+
+    
+    // MARK: - Firebase Controller Specific m=Methods
+    func getTrainerByID(_ id: String) -> Trainer?{
+        for trainer in trainerList {
+        if trainer.id == id {
+        return trainer
+        }
+        }
+        return nil
+    }
+    func setuptrainerListener() {
+        // Initialize the reference to the 'Traineres' collection in Firestore
+        trainersRef = database.collection("Traineres")
+
+        // Set up a snapshot listener to listen for changes in the Traineres collection
+        trainersRef?.addSnapshotListener { (querySnapshot, error) in
+            // Handle the case where the snapshot could not be retrieved
+            guard let querySnapshot = querySnapshot else {
+                print("Failed to fetch documents with error: \(String(describing: error))")
+                return
+            }
+
+            // Parse the retrieved snapshot using a dedicated method
+            self.parsetraineresSnapshot(snapshot: querySnapshot)
+
+            // Setup the team listener if it has not been set up yet
+            if self.trainerTeamRef == nil {
+                self.setupTeamListener()
+            }
+        }
+    }
+
+    func setupTeamListener() {
+        // Initialize the reference to the 'teams' collection in Firestore
+        trainerTeamRef = database.collection("teams")
+
+        // Set up a snapshot listener to listen for changes in the teams collection
+        // Specifically filtering to listen for the default team
+        trainerTeamRef?.whereField("name", isEqualTo: DEFAULT_TEAM_NAME).addSnapshotListener { (querySnapshot, error) in
+            // Handle the case where the snapshot could not be retrieved
+            guard let querySnapshot = querySnapshot, let teamSnapshot = querySnapshot.documents.first else {
+                print("Error fetching teams: \(String(describing: error))")
+                return
+            }
+
+            // Parse the retrieved snapshot of the team using a dedicated method
+            self.parseTeamSnapshot(snapshot: teamSnapshot)
+        }
+    }
+
+    func parsetraineresSnapshot(snapshot: QuerySnapshot) {
+        snapshot.documentChanges.forEach { change in
+            var trainer: Trainer
+            do {
+                trainer = try change.document.data(as: Trainer.self)
+            } catch {
+                fatalError("Unable to decode trainer: \(error.localizedDescription)")
+            }
+
+            if change.type == .added {
+                trainerList.insert(trainer, at: Int(change.newIndex))
+            } else if change.type == .modified {
+                trainerList.remove(at: Int(change.oldIndex))
+                trainerList.insert(trainer, at: Int(change.newIndex))
+            } else if change.type == .removed {
+                trainerList.remove(at: Int(change.oldIndex))
+            }
+
+        }
+    }
+
+    func parseTeamSnapshot(snapshot: QueryDocumentSnapshot) {
+        trainerTeam = TrainerTeam()
+        trainerTeam.name = snapshot.data()["name"] as? String
+        trainerTeam.id = snapshot.documentID
+
+        if let trainerReferences = snapshot.data()["traineres"] as? [DocumentReference] {
+            for reference in trainerReferences {
+                if let trainer = getTrainerByID(reference.documentID) {
+                    trainerTeam.trainers.append(trainer)
+                }
+            }
+        }
+
+        listeners.invoke { listener in
+            if listener.listenerType == .trainerTeam || listener.listenerType == .all {
+                listener.onTeamChange(change: .update, teamTrainers: trainerTeam.trainers)
+            }
+        }
+    }
+}

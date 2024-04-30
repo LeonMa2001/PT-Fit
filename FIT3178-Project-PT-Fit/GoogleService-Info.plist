@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyACq0fSymv0aznxf6ZDy876ZrTnhuP5jEs</string>
+	<key>GCM_SENDER_ID</key>
+	<string>673829582015</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>monash.edu.FIT3178-Project-PT-Fit</string>
+	<key>PROJECT_ID</key>
+	<string>pt-fit-f0f8f</string>
+	<key>STORAGE_BUCKET</key>
+	<string>pt-fit-f0f8f.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:673829582015:ios:5fc2f2b106ee9b9e81420a</string>
+</dict>
+</plist>
