@@ -25,7 +25,8 @@ class FirebaseController: NSObject{
         FirebaseApp.configure()
         authController = Auth.auth()
         database = Firestore.firestore()
-        
+        trainerList = [Trainer]()
+        trainerTeam = TrainerTeam()
         super.init()
         Task {
             do {
