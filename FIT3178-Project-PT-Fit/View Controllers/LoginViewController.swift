@@ -7,6 +7,7 @@
 
 import UIKit
 import Firebase
+import FirebaseFirestore
 
 class LoginViewController: UIViewController {
 
@@ -41,8 +42,27 @@ class LoginViewController: UIViewController {
         Auth.auth().signIn(withEmail: email, password: password) { result, error in
             if error != nil {
                 self.displayMessage(title: "Failed to login user\n", message: "Ensure account is registered")
+            } else if let userId = result?.user.uid{
+                self.checkUserType(userId: userId)
+            }
+        }
+    }
+    
+    func checkUserType(userId: String) {
+        let database = Firestore.firestore()
+        let expectedUserType = userTypeSegmentedControl.selectedSegmentIndex == 0 ? "client" : "trainer"
+
+        database.collection("users").document(userId).getDocument { [weak self] document, error in
+            guard let self = self else { return }
+            if let document = document, document.exists, let userType = document.data()?["userType"] as? String {
+                if userType == expectedUserType {
+                    self.performAppropriateSegue()
+                } else {
+                    self.displayMessage(title: "Login Failed", message: "Swap user type (client/trainer) or register new account")
+                    try? Auth.auth().signOut() // Optional: sign out if the userType doesn't match
+                }
             } else {
-                self.performAppropriateSegue()
+                self.displayMessage(title: "Login Error", message: "Unable to verify user type.")
             }
         }
     }

@@ -301,6 +301,9 @@
                                 <buttonConfiguration key="configuration" style="plain" title="Sign Up Now">
                                     <color key="baseForegroundColor" name="Unique Element Colour (Yellow)"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <segue destination="CRR-xs-sAG" kind="show" id="ruL-1c-dfk"/>
+                                </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Don't have an account yet?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NTI-21-kFL">
                                 <rect key="frame" x="30" y="757" width="207" height="35"/>
@@ -434,6 +437,9 @@
                                 <buttonConfiguration key="configuration" style="plain" title="Sign In Now">
                                     <color key="baseForegroundColor" name="Unique Element Colour (Yellow)"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <segue destination="rOz-Dp-ULH" kind="show" id="mpw-Tp-KJh"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="eDg-pl-U4d"/>
@@ -655,10 +661,10 @@
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="5th-bv-PDJ"/>
-        <segue reference="9LU-mH-rkc"/>
-        <segue reference="mrJ-W3-vMT"/>
-        <segue reference="Mco-wB-hGv"/>
+        <segue reference="tSK-cH-Ext"/>
+        <segue reference="ruL-1c-dfk"/>
+        <segue reference="mpw-Tp-KJh"/>
+        <segue reference="jyf-Qt-bTW"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="Gym man and woman" width="774" height="1373"/>

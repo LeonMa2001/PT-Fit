@@ -7,6 +7,7 @@
 
 import UIKit
 import Firebase
+import FirebaseFirestore
 
 extension UIViewController {
     func displayMessage(title: String, message: String) {
@@ -56,6 +57,22 @@ class SignupViewController: UIViewController {
         Auth.auth().createUser(withEmail: email, password: password) { result, error in
             if error != nil {
                 self.displayMessage(title: "Failed to register user\n", message: "Ensure valid email is being registered")
+            } else if let userId = result?.user.uid {
+                self.saveUserType(userId: userId)
+            }
+        }
+    }
+    
+    func saveUserType(userId: String) {
+        let userTypeIndex = userTypeSegmentedControl.selectedSegmentIndex
+        let userType = userTypeIndex == 0 ? "client" : "trainer"
+        let database = Firestore.firestore()
+        database.collection("users").document(userId).setData([
+            "userType": userType
+        ]) { error in
+            if let error = error {
+                print("Error saving user type: \(error.localizedDescription)")
+                self.displayMessage(title: "Error", message: "Failed to save user type.")
             } else {
                 self.performAppropriateSegue()
             }
