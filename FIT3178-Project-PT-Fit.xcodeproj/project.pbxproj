@@ -27,6 +27,9 @@
 		F57F05462BE16B4B007CFE56 /* MulticastDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05452BE16B4B007CFE56 /* MulticastDelegate.swift */; };
 		F57F05482BE16B4D007CFE56 /* DatabaseProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05472BE16B4D007CFE56 /* DatabaseProtocol.swift */; };
 		F57F054A2BE16E52007CFE56 /* TrainerTeam.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05492BE16E51007CFE56 /* TrainerTeam.swift */; };
+		F57F05532BE43FCA007CFE56 /* PersonalListingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05522BE43FCA007CFE56 /* PersonalListingViewController.swift */; };
+		F57F05552BEB66EB007CFE56 /* AddTrainerDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05542BEB66EB007CFE56 /* AddTrainerDelegate.swift */; };
+		F57F05572BEB6DDF007CFE56 /* TrainerListingsTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05562BEB6DDF007CFE56 /* TrainerListingsTableViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -49,6 +52,9 @@
 		F57F05452BE16B4B007CFE56 /* MulticastDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MulticastDelegate.swift; sourceTree = "<group>"; };
 		F57F05472BE16B4D007CFE56 /* DatabaseProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseProtocol.swift; sourceTree = "<group>"; };
 		F57F05492BE16E51007CFE56 /* TrainerTeam.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrainerTeam.swift; sourceTree = "<group>"; };
+		F57F05522BE43FCA007CFE56 /* PersonalListingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalListingViewController.swift; sourceTree = "<group>"; };
+		F57F05542BEB66EB007CFE56 /* AddTrainerDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTrainerDelegate.swift; sourceTree = "<group>"; };
+		F57F05562BEB6DDF007CFE56 /* TrainerListingsTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainerListingsTableViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -95,6 +101,7 @@
 				F5784D442BD66B3A0035A33C /* Info.plist */,
 				F57F053B2BE129C2007CFE56 /* FirebaseController.swift */,
 				F57F05392BE12339007CFE56 /* GoogleService-Info.plist */,
+				F57F05542BEB66EB007CFE56 /* AddTrainerDelegate.swift */,
 			);
 			path = "FIT3178-Project-PT-Fit";
 			sourceTree = "<group>";
@@ -107,6 +114,8 @@
 				F5784D502BD817410035A33C /* SignupViewController.swift */,
 				F5784D522BD820C00035A33C /* clientHomePageViewController.swift */,
 				F5784D552BD820E50035A33C /* trainerHomePageViewController.swift */,
+				F57F05522BE43FCA007CFE56 /* PersonalListingViewController.swift */,
+				F57F05562BEB6DDF007CFE56 /* TrainerListingsTableViewController.swift */,
 			);
 			path = "View Controllers";
 			sourceTree = "<group>";
@@ -219,7 +228,10 @@
 				F5784D392BD66B300035A33C /* SceneDelegate.swift in Sources */,
 				F5784D4F2BD817150035A33C /* LoginViewController.swift in Sources */,
 				F5784D4B2BD816E60035A33C /* LoginOrSignupViewController.swift in Sources */,
+				F57F05532BE43FCA007CFE56 /* PersonalListingViewController.swift in Sources */,
+				F57F05552BEB66EB007CFE56 /* AddTrainerDelegate.swift in Sources */,
 				F57F05482BE16B4D007CFE56 /* DatabaseProtocol.swift in Sources */,
+				F57F05572BEB6DDF007CFE56 /* TrainerListingsTableViewController.swift in Sources */,
 				F57F05462BE16B4B007CFE56 /* MulticastDelegate.swift in Sources */,
 				F57F05402BE13763007CFE56 /* Client.swift in Sources */,
 				F5784D562BD820E50035A33C /* trainerHomePageViewController.swift in Sources */,
