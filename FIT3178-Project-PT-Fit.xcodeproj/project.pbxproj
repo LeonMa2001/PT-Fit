@@ -30,6 +30,7 @@
 		F57F05532BE43FCA007CFE56 /* PersonalListingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05522BE43FCA007CFE56 /* PersonalListingViewController.swift */; };
 		F57F05552BEB66EB007CFE56 /* AddTrainerDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05542BEB66EB007CFE56 /* AddTrainerDelegate.swift */; };
 		F57F05572BEB6DDF007CFE56 /* TrainerListingsTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57F05562BEB6DDF007CFE56 /* TrainerListingsTableViewController.swift */; };
+		F59792E42BF3947A0033FCD2 /* SelectedTrainerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59792E32BF3947A0033FCD2 /* SelectedTrainerViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -55,6 +56,7 @@
 		F57F05522BE43FCA007CFE56 /* PersonalListingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalListingViewController.swift; sourceTree = "<group>"; };
 		F57F05542BEB66EB007CFE56 /* AddTrainerDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTrainerDelegate.swift; sourceTree = "<group>"; };
 		F57F05562BEB6DDF007CFE56 /* TrainerListingsTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainerListingsTableViewController.swift; sourceTree = "<group>"; };
+		F59792E32BF3947A0033FCD2 /* SelectedTrainerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectedTrainerViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,6 +118,7 @@
 				F5784D552BD820E50035A33C /* trainerHomePageViewController.swift */,
 				F57F05522BE43FCA007CFE56 /* PersonalListingViewController.swift */,
 				F57F05562BEB6DDF007CFE56 /* TrainerListingsTableViewController.swift */,
+				F59792E32BF3947A0033FCD2 /* SelectedTrainerViewController.swift */,
 			);
 			path = "View Controllers";
 			sourceTree = "<group>";
@@ -227,6 +230,7 @@
 				F5784D372BD66B300035A33C /* AppDelegate.swift in Sources */,
 				F5784D392BD66B300035A33C /* SceneDelegate.swift in Sources */,
 				F5784D4F2BD817150035A33C /* LoginViewController.swift in Sources */,
+				F59792E42BF3947A0033FCD2 /* SelectedTrainerViewController.swift in Sources */,
 				F5784D4B2BD816E60035A33C /* LoginOrSignupViewController.swift in Sources */,
 				F57F05532BE43FCA007CFE56 /* PersonalListingViewController.swift in Sources */,
 				F57F05552BEB66EB007CFE56 /* AddTrainerDelegate.swift in Sources */,

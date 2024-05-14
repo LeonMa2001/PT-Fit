@@ -12,7 +12,7 @@ import FirebaseFirestoreSwift
 class FirebaseController: NSObject, DatabaseProtocol{
     var DEFAULT_TEAM_NAME = "Default Team"
     var listeners = MulticastDelegate<DatabaseListener>()
-    var trainerList: [Trainer]
+    var trainerList: [Trainer] = []
     var authController: Auth
     var trainerTeam: TrainerTeam
     var database: Firestore
@@ -25,8 +25,8 @@ class FirebaseController: NSObject, DatabaseProtocol{
         FirebaseApp.configure()
         authController = Auth.auth()
         database = Firestore.firestore()
-        trainerList = [Trainer]()
         trainerTeam = TrainerTeam()
+        
         super.init()
         Task {
             do {
@@ -35,7 +35,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
             } catch {
                 fatalError("Firebase Authentication Failed with Error \(error.localizedDescription)")
             }
-            self.setuptrainerListener()
+            self.setupTrainerListener()
         }
         
     }
@@ -51,7 +51,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
         // If the listener is interested in team changes or all changes
         if listener.listenerType == .trainerTeam || listener.listenerType == .all {
             // Notify the listener about the current state of teams
-            listener.onTeamChange(change: .update, teamTrainers: trainerTeam.trainers)
+            listener.onTrainerListChange(change: .update, trainers: trainerList)
         }
     }
 
@@ -66,6 +66,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
         trainer.cost = cost
         trainer.information = information
         trainer.preferredArrangement = preferredArrangement
+        trainer.rating = Int.random(in: 1...5)
         
         
         do {
@@ -94,7 +95,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
         }
         return nil
     }
-    func setuptrainerListener() {
+    func setupTrainerListener() {
         // Initialize the reference to the 'Traineres' collection in Firestore
         trainersRef = database.collection("Traineres")
 
@@ -107,7 +108,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
             }
 
             // Parse the retrieved snapshot using a dedicated method
-            self.parsetraineresSnapshot(snapshot: querySnapshot)
+            self.parseTraineresSnapshot(snapshot: querySnapshot)
 
             // Setup the team listener if it has not been set up yet
             if self.trainerTeamRef == nil {
@@ -134,7 +135,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
         }
     }
 
-    func parsetraineresSnapshot(snapshot: QuerySnapshot) {
+    func parseTraineresSnapshot(snapshot: QuerySnapshot) {
         snapshot.documentChanges.forEach { change in
             var trainer: Trainer
             do {
@@ -151,7 +152,12 @@ class FirebaseController: NSObject, DatabaseProtocol{
             } else if change.type == .removed {
                 trainerList.remove(at: Int(change.oldIndex))
             }
-
+            
+            listeners.invoke { listener in
+                if listener.listenerType == .trainers || listener.listenerType == .all {
+                    listener.onTrainerListChange(change: .update, trainers: trainerList)
+                }
+            }
         }
     }
 

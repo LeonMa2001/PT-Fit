@@ -22,6 +22,19 @@ class Trainer: NSObject, Codable {
     var information: String?
     var preferredArrangement: Int?
     var activeListing: Bool?
+    var rating: Int?
+}
+
+extension Trainer {
+    var trainerarrangement: Arrangement {
+        get {
+            return Arrangement(rawValue: self.preferredArrangement!)!
+        }
+        
+        set {
+            self.preferredArrangement = newValue.rawValue
+        }
+    }
 }
 
 enum CodingKeys: String, CodingKey {
@@ -32,5 +45,6 @@ enum CodingKeys: String, CodingKey {
     case information
     case preferredArrangement
     case activeListing
+    case rating
 }
 

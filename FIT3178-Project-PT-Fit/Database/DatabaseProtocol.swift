@@ -22,6 +22,7 @@ enum ListenerType {
 protocol DatabaseListener: AnyObject {
     var listenerType: ListenerType {get set}
     func onTeamChange(change: DatabaseChange, teamTrainers: [Trainer])
+    func onTrainerListChange(change: DatabaseChange, trainers: [Trainer])
 }
 
 protocol DatabaseProtocol: AnyObject {

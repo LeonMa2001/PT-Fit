@@ -7,22 +7,63 @@
 
 import UIKit
 
-class TrainerListingsTableViewController: UITableViewController {
+protocol TrainerSelectionDelegate: AnyObject {
+    func trainerSelected(_ trainer: Trainer)
+}
+
+class TrainerListingsTableViewController: UITableViewController, UISearchResultsUpdating, DatabaseListener {
     
     let SECTION_TRAINER = 0
     let SECTION_INFO = 1
     let CELL_TRAINER = "trainerCell"
-    let CELL_INFO = "listingTotalCell"
-    var listingTotal: [Trainer] = []
+    let CELL_INFO = "TrainerListCell"
+    var trainerList: [Trainer] = []
+    var listingFiltered: [Trainer] = []
+    weak var delegate: TrainerSelectionDelegate?
+    
+    var listenerType = ListenerType.trainers
+    weak var databaseController: DatabaseProtocol?
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        let appDelegate = UIApplication.shared.delegate as? AppDelegate
+        databaseController = appDelegate?.databaseController
+        
+        listingFiltered = trainerList
+        
+        let searchController = UISearchController(searchResultsController: nil)
+        searchController.searchResultsUpdater = self
+        searchController.obscuresBackgroundDuringPresentation = false
+        searchController.searchBar.placeholder = "Search All Heroes"
+        navigationItem.searchController = searchController
+        
+        // This view controlle decides how the search controller is presented
+        definesPresentationContext = true
+        
         // Uncomment the following line to preserve selection between presentations
         // self.clearsSelectionOnViewWillAppear = false
-        
+
         // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
         // self.navigationItem.rightBarButtonItem = self.editButtonItem
+    }
+    
+    func updateSearchResults(for searchController: UISearchController) {
+        guard let searchText = searchController.searchBar.text?.lowercased() else {
+            return
+        }
+        if searchText.count > 0 {
+            listingFiltered = trainerList.filter({ (trainer: Trainer) -> Bool in
+                return (trainer.name?.lowercased().contains(searchText) ?? false)
+            })
+        } else {
+            listingFiltered = trainerList
+        }
+        tableView.reloadData()
+    }
+    
+    func onTeamChange(change: DatabaseChange, teamTrainers: [Trainer]) {
+        // Do nothing
     }
     
     // MARK: - Table view data source
@@ -38,7 +79,7 @@ class TrainerListingsTableViewController: UITableViewController {
         case SECTION_INFO:
             return 1
         case SECTION_TRAINER:
-            return listingTotal.count
+            return trainerList.count
         default:
             return 0
         }
@@ -51,9 +92,9 @@ class TrainerListingsTableViewController: UITableViewController {
             let trainerCell = tableView.dequeueReusableCell(withIdentifier: CELL_TRAINER, for: indexPath)
             
             var content = trainerCell.defaultContentConfiguration()
-            let trainer = listingTotal[indexPath.row]
-            content.text = trainer.name
-            content.secondaryText = trainer.information
+            let trainer = trainerList[indexPath.row]
+            content.text = "Name: \(String(describing: trainer.name))"
+            content.secondaryText = "Rating: \(trainer.rating ?? 5)/5"
             trainerCell.contentConfiguration = content
             
             return trainerCell
@@ -62,61 +103,61 @@ class TrainerListingsTableViewController: UITableViewController {
             let infoCell = tableView.dequeueReusableCell(withIdentifier: CELL_INFO, for: indexPath)
             
             var content = infoCell.defaultContentConfiguration()
-            if listingTotal.isEmpty {
+            if trainerList.isEmpty {
                 content.text = "No available trainer listings, please wait for new trainers to become available."
             } else {
-                content.text = "\(listingTotal.count) Trainers available for booking"
+                content.text = "\(trainerList.count) Trainers available for booking"
             }
             infoCell.contentConfiguration = content
             
             return infoCell
         }
-        
-        
-        /*
-         // Override to support conditional editing of the table view.
-         override func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
-         // Return false if you do not want the specified item to be editable.
-         return true
-         }
-         */
-        
-        /*
-         // Override to support editing the table view.
-         override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
-         if editingStyle == .delete {
-         // Delete the row from the data source
-         tableView.deleteRows(at: [indexPath], with: .fade)
-         } else if editingStyle == .insert {
-         // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
-         }
-         }
-         */
-        
-        /*
-         // Override to support rearranging the table view.
-         override func tableView(_ tableView: UITableView, moveRowAt fromIndexPath: IndexPath, to: IndexPath) {
-         
-         }
-         */
-        
-        /*
-         // Override to support conditional rearranging of the table view.
-         override func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
-         // Return false if you do not want the item to be re-orderable.
-         return true
-         }
-         */
-        
-        /*
-         // MARK: - Navigation
-         
-         // In a storyboard-based application, you will often want to do a little preparation before navigation
-         override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-         // Get the new view controller using segue.destination.
-         // Pass the selected object to the new view controller.
-         }
-         */
-        
     }
+        
+     // Override to support conditional editing of the table view.
+     override func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
+     // Return false if you do not want the specified item to be editable.
+         switch indexPath.section {
+         case SECTION_INFO:
+             return false
+         case SECTION_TRAINER:
+             return false
+         default:
+             return false
+         }
+     }
+    
+    // TODO:
+    /*
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let selectedTrainer = listingFiltered[indexPath.row]
+        delegate?.trainerSelected(selectedTrainer)
+        tableView.deselectRow(at: indexPath, animated: true)
+    }
+    */
+    // In a storyboard-based application, you will often want to do a little preparation before navigation
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        // Get the new view controller using segue.destination.
+        // Pass the selected object to the new view controller.
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        databaseController?.addListener(listener: self)
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        databaseController?.removeListener(listener: self)
+    }
+    
+    func onTrainerListChange(change: DatabaseChange, trainers: [Trainer]) {
+        trainerList = trainers
+        updateSearchResults(for: navigationItem.searchController!)
+    }
+    
+    func onTeamChange(change: DatabaseChange, team: [TrainerTeam]) {
+        //Do nothing
+    }
+    
 }
