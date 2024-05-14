@@ -9,7 +9,7 @@ import Foundation
 import Firebase
 import FirebaseFirestoreSwift
 
-class FirebaseController: NSObject{
+class FirebaseController: NSObject, DatabaseProtocol{
     var DEFAULT_TEAM_NAME = "Default Team"
     var listeners = MulticastDelegate<DatabaseListener>()
     var trainerList: [Trainer]
