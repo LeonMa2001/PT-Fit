@@ -16,7 +16,7 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
     let SECTION_TRAINER = 0
     let SECTION_INFO = 1
     let CELL_TRAINER = "trainerCell"
-    let CELL_INFO = "TrainerListCell"
+    let CELL_INFO = "trainerTotalCell"
     var trainerList: [Trainer] = []
     var listingFiltered: [Trainer] = []
     weak var delegate: TrainerSelectionDelegate?
