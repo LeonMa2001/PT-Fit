@@ -45,6 +45,5 @@ enum CodingKeys: String, CodingKey {
     case information
     case preferredArrangement
     case activeListing
-    case rating
 }
 

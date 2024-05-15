@@ -20,6 +20,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
     var trainerTeamRef: CollectionReference?
     var clientsRef: CollectionReference?
     var currentUser: FirebaseAuth.User?
+    var currentUserTrainerID: String?
     
     override init() {
         FirebaseApp.configure()
@@ -60,6 +61,17 @@ class FirebaseController: NSObject, DatabaseProtocol{
     }
 
     func addTrainer(name: String, age: Int, cost: Int, information: String, preferredArrangement: Int) -> Trainer {
+        
+        if let existingTrainerID = currentUserTrainerID {
+            trainersRef?.document(existingTrainerID).delete { error in
+                if let error = error {
+                    print("Failed to delete existing trainer: \(error.localizedDescription)")
+                } else {
+                    print("Successfully deleted existing trainer")
+                }
+            }
+        }
+        
         let trainer = Trainer()
         trainer.name = name
         trainer.age = age
@@ -72,6 +84,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
         do {
             if let trainerRef = try trainersRef?.addDocument(from: trainer) {
                 trainer.id = trainerRef.documentID
+                currentUserTrainerID = trainer.id
             }
         } catch {
             print("Failed to serialize trainer")
@@ -96,10 +109,10 @@ class FirebaseController: NSObject, DatabaseProtocol{
         return nil
     }
     func setupTrainerListener() {
-        // Initialize the reference to the 'Traineres' collection in Firestore
-        trainersRef = database.collection("Traineres")
+        // Initialize the reference to the 'TrainersDB' collection in Firestore
+        trainersRef = database.collection("TrainersDB")
 
-        // Set up a snapshot listener to listen for changes in the Traineres collection
+        // Set up a snapshot listener to listen for changes in the 'TrainersDB' collection
         trainersRef?.addSnapshotListener { (querySnapshot, error) in
             // Handle the case where the snapshot could not be retrieved
             guard let querySnapshot = querySnapshot else {
@@ -108,7 +121,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
             }
 
             // Parse the retrieved snapshot using a dedicated method
-            self.parseTraineresSnapshot(snapshot: querySnapshot)
+            self.parseTrainersDBSnapshot(snapshot: querySnapshot)
 
             // Setup the team listener if it has not been set up yet
             if self.trainerTeamRef == nil {
@@ -135,7 +148,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
         }
     }
 
-    func parseTraineresSnapshot(snapshot: QuerySnapshot) {
+    func parseTrainersDBSnapshot(snapshot: QuerySnapshot) {
         snapshot.documentChanges.forEach { change in
             var trainer: Trainer
             do {
@@ -166,7 +179,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
         trainerTeam.name = snapshot.data()["name"] as? String
         trainerTeam.id = snapshot.documentID
 
-        if let trainerReferences = snapshot.data()["traineres"] as? [DocumentReference] {
+        if let trainerReferences = snapshot.data()["TrainersDB"] as? [DocumentReference] {
             for reference in trainerReferences {
                 if let trainer = getTrainerByID(reference.documentID) {
                     trainerTeam.trainers.append(trainer)

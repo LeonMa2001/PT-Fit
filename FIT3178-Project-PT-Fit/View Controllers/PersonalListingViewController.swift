@@ -9,6 +9,7 @@ import UIKit
 import Firebase
 
 class PersonalListingViewController: UIViewController {
+
     
     @IBOutlet weak var nameField: UITextField!
     @IBOutlet weak var ageField: UITextField!
@@ -24,7 +25,37 @@ class PersonalListingViewController: UIViewController {
         return
         }
         
-        let _ = databaseController?.addTrainer(name: name, age: age, cost: cost, information: information, preferredArrangement: availability.rawValue)
+        if name.isEmpty || ageText.isEmpty || costText.isEmpty || information.isEmpty || Int(ageText) == nil || Int(costText) == nil {
+            var errorMsg = "Please ensure these fields are correct:\n"
+            if name.isEmpty {
+                errorMsg += "- Must provide a name\n"
+            }
+            if ageText.isEmpty {
+                errorMsg += "- Must provide an age\n"
+            }
+            if costText.isEmpty {
+                errorMsg += "- Must provide a cost (per/hour) \n"
+            }
+            if information.isEmpty {
+                errorMsg += "- Must provide some information about yourself\n"
+            }
+            if Int(ageText) == nil {
+                errorMsg += "- Age input must be a valid Integer"
+            }
+            if Int(costText) == nil {
+                errorMsg += "- Cost input must be a valid Integer"
+            }
+            
+            // Display message
+            let alertController = UIAlertController(title: "Not all fields valid", message: errorMsg, preferredStyle: .alert)
+            alertController.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+            present(alertController, animated: true, completion: nil)
+            return
+            
+        } else {
+            let _ = databaseController?.addTrainer(name: name, age: age, cost: cost, information: information, preferredArrangement: availability.rawValue)
+            navigationController?.popViewController(animated: false)
+        }
     }
     
     override func viewDidLoad() {
@@ -35,7 +66,6 @@ class PersonalListingViewController: UIViewController {
         // Do any additional setup after loading the view.
     }
     
-
     /*
     // MARK: - Navigation
 
