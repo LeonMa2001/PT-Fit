@@ -25,18 +25,6 @@ class Trainer: NSObject, Codable {
     var rating: Int?
 }
 
-extension Trainer {
-    var trainerarrangement: Arrangement {
-        get {
-            return Arrangement(rawValue: self.preferredArrangement!)!
-        }
-        
-        set {
-            self.preferredArrangement = newValue.rawValue
-        }
-    }
-}
-
 enum CodingKeys: String, CodingKey {
     case id
     case name

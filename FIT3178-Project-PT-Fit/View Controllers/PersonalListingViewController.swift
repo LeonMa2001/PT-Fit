@@ -21,9 +21,16 @@ class PersonalListingViewController: UIViewController {
     weak var databaseController: DatabaseProtocol?
     
     @IBAction func submitListingButton(_ sender: Any) {
-        guard let name = nameField.text, let ageText = ageField.text, let age = Int(ageText), let costText = costField.text, let cost = Int(costText), let information = informationField.text, let availability = Arrangement(rawValue: Int(availabilitySegmentedControl.selectedSegmentIndex)) else {
+        guard let name = nameField.text,
+            let ageText = ageField.text,
+            let age = Int(ageText),
+            let costText = costField.text,
+            let cost = Int(costText),
+            let information = informationField.text else {
         return
         }
+        
+        let availability = availabilitySegmentedControl.selectedSegmentIndex
         
         if name.isEmpty || ageText.isEmpty || costText.isEmpty || information.isEmpty || Int(ageText) == nil || Int(costText) == nil {
             var errorMsg = "Please ensure these fields are correct:\n"
@@ -53,7 +60,7 @@ class PersonalListingViewController: UIViewController {
             return
             
         } else {
-            let _ = databaseController?.addTrainer(name: name, age: age, cost: cost, information: information, preferredArrangement: availability.rawValue)
+            let _ = databaseController?.addTrainer(name: name, age: age, cost: cost, information: information, preferredArrangement: availability)
             navigationController?.popViewController(animated: false)
         }
     }

@@ -70,24 +70,29 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
     
     override func numberOfSections(in tableView: UITableView) -> Int {
         // #warning Incomplete implementation, return the number of sections
-        return 2
+        let sections = 2
+        print("numberOfSections: \(sections)")
+        return sections
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        // #warning Incomplete implementation, return the number of rows
         switch section {
         case SECTION_INFO:
-            return 1
+            return 1 // Return the number of rows for the info section
         case SECTION_TRAINER:
-            return trainerList.count
+            print("Trainer list count: \(trainerList.count)")
+            return trainerList.count // Return the number of trainers in the trainer list
         default:
             return 0
         }
     }
     
     
+    
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        print("cellForRowAt - section: \(indexPath.section), row: \(indexPath.row)")
         if indexPath.section == SECTION_TRAINER {
+            print("If condition for trainer is met")
             // Configure and return a hero cell
             let trainerCell = tableView.dequeueReusableCell(withIdentifier: CELL_TRAINER, for: indexPath)
             
@@ -96,6 +101,8 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
             content.text = "Name: \(String(describing: trainer.name))"
             content.secondaryText = "Rating: \(trainer.rating ?? 5)/5"
             trainerCell.contentConfiguration = content
+            
+            print("Configuring trainer cell at row \(indexPath.row): \(trainer)")
             
             return trainerCell
         } else {
@@ -110,6 +117,7 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
             }
             infoCell.contentConfiguration = content
             
+            print("Configuring info cell")
             return infoCell
         }
     }
@@ -144,16 +152,19 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         databaseController?.addListener(listener: self)
+        print("Added listener for trainers")
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         databaseController?.removeListener(listener: self)
+        print("Removed listener for trainers")
     }
     
     func onTrainerListChange(change: DatabaseChange, trainers: [Trainer]) {
         trainerList = trainers
         updateSearchResults(for: navigationItem.searchController!)
+        print("Trainer list changed. New list count: \(trainers.count)")
     }
     
     func onTeamChange(change: DatabaseChange, team: [TrainerTeam]) {

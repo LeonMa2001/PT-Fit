@@ -81,6 +81,22 @@
             </objects>
             <point key="canvasLocation" x="1027" y="-68"/>
         </scene>
+        <!--View Controller-->
+        <scene sceneID="oii-CN-hr3">
+            <objects>
+                <viewController id="epj-eD-MT2" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="l6x-uG-8YP">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="4NG-En-z5X"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="Xvr-UK-2Gd"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="24U-ua-1EC" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1741" y="692"/>
+        </scene>
         <!--Client Home Page-->
         <scene sceneID="QFu-wI-MRY">
             <objects>
@@ -206,6 +222,7 @@
                                         <buttonConfiguration key="configuration" style="filled" title="Contact"/>
                                         <connections>
                                             <action selector="contactSegueButton:" destination="NTv-3J-iAn" eventType="touchUpInside" id="qLm-ej-OQz"/>
+                                            <segue destination="epj-eD-MT2" kind="show" id="71c-lN-SHb"/>
                                         </connections>
                                     </button>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Personal Trainer Profile Icon" translatesAutoresizingMaskIntoConstraints="NO" id="1oT-Mi-Fre">

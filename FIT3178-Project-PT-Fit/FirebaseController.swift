@@ -68,6 +68,7 @@ class FirebaseController: NSObject, DatabaseProtocol{
                     print("Failed to delete existing trainer: \(error.localizedDescription)")
                 } else {
                     print("Successfully deleted existing trainer")
+                    self.currentUserTrainerID = nil
                 }
             }
         }
@@ -109,9 +110,9 @@ class FirebaseController: NSObject, DatabaseProtocol{
         return nil
     }
     func setupTrainerListener() {
-        // Initialize the reference to the 'TrainersDB' collection in Firestore
-        trainersRef = database.collection("TrainersDB")
-
+        // Initialize the reference to the 'trainers' collection in Firestore
+        trainersRef = database.collection("trainers")
+        
         // Set up a snapshot listener to listen for changes in the 'TrainersDB' collection
         trainersRef?.addSnapshotListener { (querySnapshot, error) in
             // Handle the case where the snapshot could not be retrieved
@@ -121,59 +122,51 @@ class FirebaseController: NSObject, DatabaseProtocol{
             }
 
             // Parse the retrieved snapshot using a dedicated method
-            self.parseTrainersDBSnapshot(snapshot: querySnapshot)
-
-            // Setup the team listener if it has not been set up yet
+            self.parseTrainersSnapshot(snapshot: querySnapshot)
+            
+            /*
             if self.trainerTeamRef == nil {
                 self.setupTeamListener()
             }
+            */
         }
     }
 
-    func setupTeamListener() {
-        // Initialize the reference to the 'teams' collection in Firestore
-        trainerTeamRef = database.collection("teams")
 
-        // Set up a snapshot listener to listen for changes in the teams collection
-        // Specifically filtering to listen for the default team
-        trainerTeamRef?.whereField("name", isEqualTo: DEFAULT_TEAM_NAME).addSnapshotListener { (querySnapshot, error) in
-            // Handle the case where the snapshot could not be retrieved
-            guard let querySnapshot = querySnapshot, let teamSnapshot = querySnapshot.documents.first else {
-                print("Error fetching teams: \(String(describing: error))")
-                return
-            }
-
-            // Parse the retrieved snapshot of the team using a dedicated method
-            self.parseTeamSnapshot(snapshot: teamSnapshot)
-        }
-    }
-
-    func parseTrainersDBSnapshot(snapshot: QuerySnapshot) {
+    func parseTrainersSnapshot(snapshot: QuerySnapshot) {
         snapshot.documentChanges.forEach { change in
             var trainer: Trainer
             do {
                 trainer = try change.document.data(as: Trainer.self)
+                print("Successfully parsed trainer: \(trainer)")
             } catch {
+                print("Error parsing trainer: \(error.localizedDescription)")
                 fatalError("Unable to decode trainer: \(error.localizedDescription)")
             }
 
             if change.type == .added {
                 trainerList.insert(trainer, at: Int(change.newIndex))
+                print("Trainer added at index \(change.newIndex): \(trainer)")
+                print(trainerList)
             } else if change.type == .modified {
                 trainerList.remove(at: Int(change.oldIndex))
                 trainerList.insert(trainer, at: Int(change.newIndex))
+                print("Trainer modified from index \(change.oldIndex) to \(change.newIndex): \(trainer)")
             } else if change.type == .removed {
                 trainerList.remove(at: Int(change.oldIndex))
+                print("Trainer removed from index \(change.oldIndex): \(trainer)")
             }
             
             listeners.invoke { listener in
                 if listener.listenerType == .trainers || listener.listenerType == .all {
                     listener.onTrainerListChange(change: .update, trainers: trainerList)
+                    print("Listener notified of trainer list change")
                 }
             }
         }
     }
-
+    
+    /*
     func parseTeamSnapshot(snapshot: QueryDocumentSnapshot) {
         trainerTeam = TrainerTeam()
         trainerTeam.name = snapshot.data()["name"] as? String
@@ -193,4 +186,25 @@ class FirebaseController: NSObject, DatabaseProtocol{
             }
         }
     }
+     */
+    
+    /*
+    func setupTeamListener() {
+        // Initialize the reference to the 'teams' collection in Firestore
+        trainerTeamRef = database.collection("teams")
+
+        // Set up a snapshot listener to listen for changes in the teams collection
+        // Specifically filtering to listen for the default team
+        trainerTeamRef?.whereField("name", isEqualTo: DEFAULT_TEAM_NAME).addSnapshotListener { (querySnapshot, error) in
+            // Handle the case where the snapshot could not be retrieved
+            guard let querySnapshot = querySnapshot, let teamSnapshot = querySnapshot.documents.first else {
+                print("Error fetching teams: \(String(describing: error))")
+                return
+            }
+
+            // Parse the retrieved snapshot of the team using a dedicated method
+            self.parseTeamSnapshot(snapshot: teamSnapshot)
+        }
+    }
+     */
 }
