@@ -17,41 +17,30 @@ class SelectedTrainerViewController: UIViewController {
     @IBAction func contactSegueButton(_ sender: Any) {
     }
     
+    var trainer: Trainer?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        // Do any additional setup after loading the view.
+        // Update the UI with the trainer details
+        updateTrainerDetails()
     }
     
-    func trainerSelected(_ trainer: Trainer) {
-        guard let name = trainer.name,
-              let age = trainer.age,
-              let cost = trainer.cost,
-              let preferredArrangement = trainer.preferredArrangement,
-              let information = trainer.information else {
-            
+    func updateTrainerDetails() {
+        guard let trainer = trainer else {
             trainerName.text = "No Name Provided"
             trainerAge.text = "No Age Provided"
             trainerCost.text = "No Cost Provided"
+            trainerAvailability.text = "No Availability Provided"
             trainerInformation.text = "No Information Provided"
             return
         }
 
-        trainerName.text = name
-        trainerAge.text = "\(age)"
-        trainerCost.text = "\(cost)"
-        trainerAvailability.text = "\(String(describing: Arrangement(rawValue: preferredArrangement)))"
-        trainerInformation.text = information
+        trainerName.text = "Name: \(trainer.name ?? "No Name Provided")"
+        trainerAge.text = "Age: \(trainer.age ?? 0)"
+        trainerCost.text = "Cost: \(trainer.cost ?? 0)"
+        trainerAvailability.text = "Arrangement: \(String(describing: trainer.preferredArrangement))"
+        trainerInformation.text = trainer.information ?? "No Information Provided"
     }
-    
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
-
 }
+

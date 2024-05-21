@@ -133,7 +133,11 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
 
     // In a storyboard-based application, you will often want to do a little preparation before navigation
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+        if segue.identifier == "showTrainerDetails", // Make sure this matches your segue identifier
+            let destinationVC = segue.destination as? SelectedTrainerViewController,
+            let selectedIndexPath = tableView.indexPathForSelectedRow {
+            let selectedTrainer = listingFiltered[selectedIndexPath.row]
+            destinationVC.trainer = selectedTrainer
+        }
     }
 }
