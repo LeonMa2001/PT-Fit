@@ -33,6 +33,8 @@ protocol DatabaseProtocol: AnyObject {
     
     func addTrainer(name: String, age: Int, cost: Int, information: String, preferredArrangement: Int) -> Trainer
     func deleteTrainer(trainer: Trainer)
+    
+    func fetchAllTrainers(completion: @escaping ([Trainer]) -> Void)
 }
 
 

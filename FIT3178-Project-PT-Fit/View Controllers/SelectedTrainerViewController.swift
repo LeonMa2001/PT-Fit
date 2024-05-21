@@ -7,7 +7,7 @@
 
 import UIKit
 
-class SelectedTrainerViewController: UIViewController, TrainerSelectionDelegate {
+class SelectedTrainerViewController: UIViewController {
 
     @IBOutlet weak var trainerName: UILabel!
     @IBOutlet weak var trainerAge: UILabel!

@@ -166,6 +166,21 @@ class FirebaseController: NSObject, DatabaseProtocol{
         }
     }
     
+    func fetchAllTrainers(completion: @escaping ([Trainer]) -> Void) {
+        let db = Firestore.firestore()
+        db.collection("trainers").getDocuments { (querySnapshot, error) in
+            if let error = error {
+                print("Error getting trainers: \(error.localizedDescription)")
+                completion([])
+                return
+            }
+            self.trainerList = querySnapshot?.documents.compactMap { document in
+                try? document.data(as: Trainer.self)
+            } ?? []
+            completion(self.trainerList)
+        }
+    }
+    
     /*
     func parseTeamSnapshot(snapshot: QueryDocumentSnapshot) {
         trainerTeam = TrainerTeam()
