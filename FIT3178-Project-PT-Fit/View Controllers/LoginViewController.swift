@@ -16,6 +16,15 @@ class LoginViewController: UIViewController {
     @IBOutlet weak var passwordField: UITextField!
     @IBOutlet weak var userTypeSegmentedControl: UISegmentedControl!
     
+    var lastLoginType: Int {
+        get {
+            return UserDefaults.standard.integer(forKey: "lastLoginType")
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: "lastLoginType")
+        }
+    }
+    
     @IBAction func loginButton(_ sender: Any) {
         guard let email = emailField.text, let password = passwordField.text, let userType = Arrangement(rawValue: Int(userTypeSegmentedControl.selectedSegmentIndex)) else {
         return
@@ -56,6 +65,7 @@ class LoginViewController: UIViewController {
             guard let self = self else { return }
             if let document = document, document.exists, let userType = document.data()?["userType"] as? String {
                 if userType == expectedUserType {
+                    self.lastLoginType = self.userTypeSegmentedControl.selectedSegmentIndex
                     self.performAppropriateSegue()
                 } else {
                     self.displayMessage(title: "Login Failed", message: "Swap user type (client/trainer) or register new account")
@@ -83,11 +93,18 @@ class LoginViewController: UIViewController {
         super.viewDidLoad()
 
         if Auth.auth().currentUser != nil {
-            self.performAppropriateSegue()
+            if lastLoginType == 0 {
+                if let homeViewController = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "ClientHomeViewController") as? clientHomePageViewController {
+                    self.navigationController?.setViewControllers([homeViewController], animated: true)
+                }
+            } else {
+                if let homeViewController = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "TrainerHomeViewController") as? trainerHomePageViewController {
+                    self.navigationController?.setViewControllers([homeViewController], animated: true)
+                }
+            }
         }
     }
     
-
     /*
     // MARK: - Navigation
 
