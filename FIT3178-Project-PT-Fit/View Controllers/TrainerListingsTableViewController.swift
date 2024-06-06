@@ -43,7 +43,6 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
             self.trainerList = trainers
             self.listingFiltered = trainers
             self.tableView.reloadData()
-            print("Fetched \(trainers.count) trainers from the database.")
         }
     }
 
@@ -72,7 +71,7 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
         case SECTION_INFO:
             return 1 // Return the number of rows for the info section
         case SECTION_TRAINER:
-            print("Trainer list count: \(trainerList.count)")
+            
             return listingFiltered.count // Return the number of trainers in the filtered list
         default:
             return 0
@@ -80,9 +79,9 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        print("cellForRowAt - section: \(indexPath.section), row: \(indexPath.row)")
+        
         if indexPath.section == SECTION_TRAINER {
-            print("If condition for trainer is met")
+            
             // Configure and return a trainer cell
             let trainerCell = tableView.dequeueReusableCell(withIdentifier: CELL_TRAINER, for: indexPath)
 
@@ -92,7 +91,6 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
             content.secondaryText = "Rating: \(trainer.rating ?? 5)/5"
             trainerCell.contentConfiguration = content
 
-            print("Configuring trainer cell at row \(indexPath.row): \(trainer)")
 
             return trainerCell
         } else {
@@ -107,7 +105,6 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
             }
             infoCell.contentConfiguration = content
 
-            print("Configuring info cell")
             return infoCell
         }
     }
@@ -128,7 +125,6 @@ class TrainerListingsTableViewController: UITableViewController, UISearchResults
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         fetchTrainersFromDatabase()
-        print("Fetching trainers from database")
     }
 
     // In a storyboard-based application, you will often want to do a little preparation before navigation

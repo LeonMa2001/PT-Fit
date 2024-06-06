@@ -16,6 +16,8 @@ class SelectedTrainerViewController: UIViewController {
     @IBOutlet weak var trainerInformation: UILabel!
     @IBAction func contactSegueButton(_ sender: Any) {
     }
+    @IBAction func makeBookingButton(_ sender: Any) {
+    }
     
     var trainer: Trainer?
     
