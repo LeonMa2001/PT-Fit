@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="04m-FC-NBQ">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="0Qs-PY-hVW">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
@@ -79,7 +79,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1927.4809160305342" y="-66.197183098591552"/>
+            <point key="canvasLocation" x="1013" y="-56"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="oii-CN-hr3">
@@ -126,9 +126,9 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Jw1-Da-sqP">
-                                <rect key="frame" x="20" y="173" width="353" height="40"/>
+                                <rect key="frame" x="20" y="173" width="353" height="100"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="wf2-ue-ZVh"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="100" id="8EG-hC-GHg"/>
                                 </constraints>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Find personal trainers">
@@ -140,9 +140,9 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vwB-oe-vAq">
-                                <rect key="frame" x="20" y="233" width="353" height="40"/>
+                                <rect key="frame" x="20" y="293" width="353" height="100"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="ytQ-z9-pcV"/>
+                                    <constraint firstAttribute="height" constant="100" id="wZW-RM-Izw"/>
                                 </constraints>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Exercise tutorials">
@@ -482,21 +482,31 @@
             </objects>
             <point key="canvasLocation" x="-795" y="1415"/>
         </scene>
-        <!--View Controller-->
+        <!--ExerciseTutorialsViewController-->
         <scene sceneID="grp-4B-coI">
             <objects>
-                <viewController id="Do0-9n-Xyk" sceneMemberID="viewController">
+                <viewController title="ExerciseTutorialsViewController" id="Do0-9n-Xyk" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="nsX-ki-Wvh">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Exercise Videos Not Implemented (Will be implemented in the future)" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="4" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h5n-gf-K6c">
+                                <rect key="frame" x="22" y="333" width="349" height="186"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="30"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="xxf-Ug-T5N"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" name="Background Colour (Grey)"/>
+                        <color key="tintColor" name="Background Colour (Grey)"/>
                     </view>
                     <navigationItem key="navigationItem" id="oI0-uT-Dqg"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="RbI-NN-2N6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="175" y="1415"/>
+            <point key="canvasLocation" x="174.80916030534351" y="1414.7887323943662"/>
         </scene>
         <!--Log in page-->
         <scene sceneID="n6C-3X-nYB">
@@ -777,9 +787,9 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tPL-Eq-rEA">
-                                <rect key="frame" x="20" y="173" width="353" height="40"/>
+                                <rect key="frame" x="20" y="173" width="353" height="100"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="ldr-Mb-BO5"/>
+                                    <constraint firstAttribute="height" constant="100" id="3fW-r4-ySY"/>
                                 </constraints>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Personal Listing">
@@ -791,9 +801,9 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="uN0-ok-XZI">
-                                <rect key="frame" x="20" y="233" width="353" height="40"/>
+                                <rect key="frame" x="20" y="293" width="353" height="100"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="nz9-iX-GJ2"/>
+                                    <constraint firstAttribute="height" constant="100" id="a3b-qz-A5t"/>
                                 </constraints>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Current clients list">
@@ -805,9 +815,9 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ej7-je-V3C">
-                                <rect key="frame" x="20" y="293" width="353" height="40"/>
+                                <rect key="frame" x="20" y="413" width="353" height="100"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="GcH-0Y-Ea4"/>
+                                    <constraint firstAttribute="height" constant="100" id="wd5-lZ-tMr"/>
                                 </constraints>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Calendar">
@@ -1185,22 +1195,22 @@
             <point key="canvasLocation" x="2886" y="1415"/>
         </scene>
         <!--Navigation Controller-->
-        <scene sceneID="iex-GL-k3P">
+        <scene sceneID="Ln3-VX-emT">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="04m-FC-NBQ" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="0Qs-PY-hVW" sceneMemberID="viewController">
                     <toolbarItems/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="lvc-5W-t39">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="LnO-Py-NiP">
                         <rect key="frame" x="0.0" y="59" width="393" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
-                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="9GL-64-iKS"/>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="3r7-M2-lD4"/>
                     </connections>
                 </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="yIy-Ul-y6H" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Lnx-PR-lKI" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1000.763358778626" y="-66.197183098591552"/>
+            <point key="canvasLocation" x="86" y="-56"/>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
