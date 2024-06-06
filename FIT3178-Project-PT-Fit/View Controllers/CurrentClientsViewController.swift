@@ -8,7 +8,7 @@
 import UIKit
 
 class CurrentClientsViewController: UITableViewController, UISearchResultsUpdating {
-    // TODO: REPLACE THIS WITH UPDATABLE TABLE INSTEAD OF WHAT IS CURRENTLY COPY AND PASTED SINCE THIS IS MEANT TO BE THE LIST WHERE TRAINERS HAVE SELECTED CLIENTS
+    
     let SECTION_CLIENT = 0
     let SECTION_INFO = 1
     let CELL_CLIENT = "currentClientCell"
@@ -123,9 +123,30 @@ class CurrentClientsViewController: UITableViewController, UISearchResultsUpdati
             return false
         }
     }
+    
+    func updateNavigationItemTitle() {
+        databaseController?.getNumberOfClientRequests { [weak self] count, error in
+            guard let self = self else { return }
+            if let error = error {
+                print("Error fetching client requests: \(error.localizedDescription)")
+            } else {
+                self.setNavigationItemTitle(count: count)
+            }
+        }
+    }
+    
+    func setNavigationItemTitle(count: Int) {
+        let title = "(\(count)) >"
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: title, style: .plain, target: self, action: #selector(self.addButtonTapped))
+    }
 
+    @objc func addButtonTapped() {
+        performSegue(withIdentifier: "showPossibleClientsSegue", sender: self)
+    }
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        updateNavigationItemTitle()
         fetchClientsFromDatabase()
     }
 

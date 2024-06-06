@@ -47,6 +47,8 @@ protocol DatabaseProtocol: AnyObject {
     
     func addCurrentClient(name: String, age: Int, contactNumber: String) -> Client
     func deleteCurrentClient(client: Client)
+    
+    func getNumberOfClientRequests(completion: @escaping (Int, Error?) -> Void)
 }
 
 

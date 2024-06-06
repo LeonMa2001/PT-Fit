@@ -395,4 +395,16 @@ class FirebaseController: NSObject, DatabaseProtocol{
         }
     }
     
+    func getNumberOfClientRequests(completion: @escaping (Int, Error?) -> Void) {
+        let db = Firestore.firestore()
+        db.collection("clients").getDocuments { snapshot, error in
+            if let error = error {
+                completion(0, error)
+            } else {
+                let count = snapshot?.documents.count ?? 0
+                completion(count, nil)
+            }
+        }
+    }
+    
 }
